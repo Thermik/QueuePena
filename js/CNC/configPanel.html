@@ -1,0 +1,186 @@
+<!-- js/CNC/configPanel.html -->
+<div class="cnc-root">
+    <!-- Верхняя панель управления конфигурацией -->
+    <div class="cnc-topbar">
+        <div class="cnc-group">
+            <div class="cnc-group">
+<!--
+                <span class="cnc-title">КОНФИГУРАЦИЯ</span>
+-->
+                <button class="cnc-btn cnc-btn-purple" data-ref="btn-cfg-back">← Назад</button>
+                <label>
+                    <select data-ref="baudrate" class="cnc-btn cnc-btn-green">
+                        <option value="115200" selected>115200 baud</option>
+                        <option value="250000">250000 baud</option>
+                        <option value="9600">9600 baud</option>
+                    </select>
+                </label>
+                <button data-ref="btn-connect" class="cnc-btn cnc-btn-green">Подключить COM</button>
+                <button data-ref="btn-disconnect" class="cnc-btn cnc-btn-red" disabled>Отключить</button>
+
+                <span class="cnc-badge state-offline" data-ref="cfg-status-badge">НЕТ ДАННЫХ</span>
+            </div>
+        </div>
+
+        <div class="cnc-group">
+            <input type="text" class="cnc-search-input" data-ref="cfg-search" placeholder="Поиск ($30, скорость, шаг...)">
+            <select class="cnc-select" data-ref="cfg-category">
+                <option value="all">Все параметры</option>
+                <option value="axes">Оси: шаги / скорости / ускорения</option>
+                <option value="travel">Рабочее поле и лимиты</option>
+                <option value="spindle">Шпиндель / Лазер / Накал</option>
+                <option value="system">Системные и сигналы</option>
+                <option value="modified">Только изменённые</option>
+            </select>
+        </div>
+
+        <div class="cnc-group">
+            <button class="cnc-btn cnc-btn-blue" data-ref="btn-cfg-refresh" title="Считать конфигурацию с платы ($$)">Считать $$</button>
+            <button class="cnc-btn cnc-btn-green" data-ref="btn-cfg-save-all" disabled title="Записать все изменённые параметры в EEPROM">Сохранить изменения (0)</button>
+            <button class="cnc-btn" data-ref="btn-cfg-export" title="Сохранить резервную копию в файл">Экспорт</button>
+            <button class="cnc-btn" data-ref="btn-cfg-import" title="Загрузить параметры из файла">Импорт</button>
+            <input type="file" accept=".json,.txt,.nc" data-ref="cfg-file-input" style="display: none;">
+        </div>
+    </div>
+
+    <!-- Основная сетка страницы -->
+    <div class="cnc-workspace cfg-workspace">
+        <!-- ЛЕВАЯ КОЛОНКА: Сводка параметров станка (MachineConfig) -->
+        <div class="cnc-col-left">
+            <!-- Карточка: Габариты и кинематика осей -->
+            <div class="cnc-card">
+                <div class="cnc-card-header">
+                    <span>ПАРАМЕТРЫ ОСЕЙ (КИНЕМАТИКА)</span>
+                    <span class="cnc-header-hint" data-ref="cfg-axes-count">3 оси (XYZ)</span>
+                </div>
+
+                <div class="cfg-axes-table">
+                    <div class="cnc-dro-head">Ось</div>
+                    <div class="cnc-dro-head" style="text-align:right">Поле (мм)</div>
+                    <div class="cnc-dro-head" style="text-align:right">Макс. V</div>
+                    <div class="cnc-dro-head" style="text-align:right">Ускор.</div>
+                    <div class="cnc-dro-head" style="text-align:right">Шаг/мм</div>
+                    <div class="cnc-dro-head" style="text-align:center" title="Инверсия направления DIR ($3)">Инв.</div>
+
+                    <!-- X -->
+                    <div class="cnc-axis-label axis-x">X</div>
+                    <div class="cnc-dro-sub" data-ref="sum-travel-x">0.0</div>
+                    <div class="cnc-dro-sub" data-ref="sum-rate-x">0</div>
+                    <div class="cnc-dro-sub" data-ref="sum-accel-x">0</div>
+                    <div class="cnc-dro-sub" data-ref="sum-steps-x">0.0</div>
+                    <label class="cfg-inv-cell" title="Инверсия оси X (бит 0 в $3)">
+                        <input type="checkbox" data-ref="inv-dir-x">
+                    </label>
+
+                    <!-- Y -->
+                    <div class="cnc-axis-label axis-y">Y</div>
+                    <div class="cnc-dro-sub" data-ref="sum-travel-y">0.0</div>
+                    <div class="cnc-dro-sub" data-ref="sum-rate-y">0</div>
+                    <div class="cnc-dro-sub" data-ref="sum-accel-y">0</div>
+                    <div class="cnc-dro-sub" data-ref="sum-steps-y">0.0</div>
+                    <label class="cfg-inv-cell" title="Инверсия оси Y (бит 1 в $3)">
+                        <input type="checkbox" data-ref="inv-dir-y">
+                    </label>
+
+                    <!-- Z -->
+                    <div class="cnc-axis-label axis-z">Z</div>
+                    <div class="cnc-dro-sub" data-ref="sum-travel-z">0.0</div>
+                    <div class="cnc-dro-sub" data-ref="sum-rate-z">0</div>
+                    <div class="cnc-dro-sub" data-ref="sum-accel-z">0</div>
+                    <div class="cnc-dro-sub" data-ref="sum-steps-z">0.0</div>
+                    <label class="cfg-inv-cell" title="Инверсия оси Z (бит 2 в $3)">
+                        <input type="checkbox" data-ref="inv-dir-z">
+                    </label>
+
+                    <!-- A -->
+                    <div class="cnc-axis-label axis-a" data-ref="sum-row-a-label">A</div>
+                    <div class="cnc-dro-sub" data-ref="sum-travel-a">—</div>
+                    <div class="cnc-dro-sub" data-ref="sum-rate-a">—</div>
+                    <div class="cnc-dro-sub" data-ref="sum-accel-a">—</div>
+                    <div class="cnc-dro-sub" data-ref="sum-steps-a">—</div>
+                    <label class="cfg-inv-cell" title="Инверсия оси A (бит 3 в $3)">
+                        <input type="checkbox" data-ref="inv-dir-a" disabled>
+                    </label>
+                </div>
+
+
+            </div>
+
+            <!-- Карточка: Шпиндель / Лазер / Накал -->
+            <div class="cnc-card">
+                <div class="cnc-card-header">
+                    <span>ШПИНДЕЛЬ / ЛАЗЕР / СТРУНА</span>
+                    <span class="cnc-header-hint">$30 – $32</span>
+                </div>
+
+                <div class="cfg-kv-list">
+                    <div class="cfg-kv-row">
+                        <span>Макс. обороты / ШИМ ($30):</span>
+                        <strong class="cfg-val-accent" data-ref="sum-max-rpm">1000</strong>
+                    </div>
+                    <div class="cfg-kv-row">
+                        <span>Мин. обороты / ШИМ ($31):</span>
+                        <strong data-ref="sum-min-rpm">0</strong>
+                    </div>
+                    <div class="cfg-kv-row">
+                        <span>Режим лазера ($32):</span>
+                        <strong data-ref="sum-laser-mode">Выкл (0)</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка: Безопасность и концевики -->
+            <div class="cnc-card">
+                <div class="cnc-card-header">
+                    <span>ЛИМИТЫ И ПОИСК ДОМА</span>
+                    <span class="cnc-header-hint">$13, $20 – $22</span>
+                </div>
+
+                <div class="cfg-kv-list">
+                    <div class="cfg-kv-row">
+                        <span>Мягкие лимиты ($20):</span>
+                        <strong data-ref="sum-soft-limits">Выкл</strong>
+                    </div>
+                    <div class="cfg-kv-row">
+                        <span>Жёсткие концевики ($21):</span>
+                        <strong data-ref="sum-hard-limits">Выкл</strong>
+                    </div>
+                    <div class="cfg-kv-row">
+                        <span>Поиск дома Homing ($22):</span>
+                        <strong data-ref="sum-homing">Выкл</strong>
+                    </div>
+                    <div class="cfg-kv-row">
+                        <span>Единицы отчёта ($13):</span>
+                        <strong data-ref="sum-units">Миллиметры (мм)</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: Таблица всех параметров EEPROM -->
+        <div class="cnc-col-right cfg-col-table">
+            <div class="cnc-card cfg-table-card">
+                <div class="cnc-card-header">
+                    <span>РЕДАКТОР ПАРАМЕТРОВ КОНТРОЛЛЕРА</span>
+                    <span class="cnc-header-hint" data-ref="cfg-total-count">Всего параметров: 0</span>
+                </div>
+
+                <!-- Шапка таблицы -->
+                <div class="cfg-table-head">
+                    <div>Код</div>
+                    <div>Описание параметра</div>
+                    <div style="text-align:right">Текущее</div>
+                    <div style="text-align:right">Новое значение</div>
+                    <div style="text-align:center">Действие</div>
+                </div>
+
+                <!-- Прокручиваемый список строк параметров -->
+                <div class="cfg-table-body" data-ref="cfg-table-body">
+                    <div class="cfg-empty-placeholder">
+                        Подключите контроллер станка или нажмите «Считать $$» для загрузки конфигурации.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

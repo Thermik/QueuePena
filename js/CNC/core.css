@@ -1,0 +1,18 @@
+#FrameCNC_Control {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: calc(100vw - 1px);
+    height: calc(100vh - 1px);
+    border: 1px solid var(--color-green);
+    border-radius: 2px;
+    background: #31363B;
+    color: #FFFFFF;
+    font-family: 'Manrope', monospace;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    visibility: visible; /* Переключается аналогично Frame3D и FramePCUI_Factory */
+    overflow: hidden;
+}

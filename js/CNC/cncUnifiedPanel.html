@@ -1,0 +1,476 @@
+<!-- js/CNC/cncUnifiedPanel.html -->
+<div class="cnc-root unified-root">
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ: ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМОВ И ПОДКЛЮЧЕНИЕ COM -->
+    <div class="cnc-topbar">
+        <div class="cnc-group">
+            <button data-ref="btn-settings" class="cnc-btn cnc-btn-purple">&#x26ED; Настройки</button>
+            <div class="cnc-mode-switch" role="group" aria-label="Режим работы панели">
+                <button type="button" data-ref="btn-mode-laser" class="cnc-btn cnc-mode-btn">Лазер</button>
+                <button type="button" data-ref="btn-mode-mill" class="cnc-btn cnc-mode-btn">Фрезер</button>
+                <button type="button" data-ref="btn-mode-foam" class="cnc-btn cnc-mode-btn">Пенорез L</button>
+                <button type="button" data-ref="btn-mode-foam-l" class="cnc-btn cnc-mode-btn">Пенорез R</button>
+                <button type="button" data-ref="btn-mode-printer" class="cnc-btn cnc-mode-btn">Принтер 3D</button>
+            </div>
+        </div>
+
+        <div class="cnc-group"  style="margin-right: auto;">
+            <label>
+                <select data-ref="baudrate" class="cnc-select">
+                    <option value="115200" selected>115200 baud</option>
+                    <option value="250000">250000 baud</option>
+                    <option value="9600">9600 baud</option>
+                </select>
+            </label>
+            <button data-ref="btn-connect" class="cnc-btn cnc-btn-green">Подключить COM</button>
+            <button data-ref="btn-disconnect" class="cnc-btn cnc-btn-red" disabled>Отключить</button>
+        </div>
+
+    </div>
+
+    <!-- ОСНОВНАЯ 3-КОЛОНОЧНАЯ СЕТКА -->
+    <div class="cnc-workspace">
+        <!-- ЛЕВАЯ КОЛОНКА: DRO, Обработка/инструмент, Состояние контроллера, JOG -->
+        <div class="cnc-col-left">
+
+            <div class="cnc-card">
+                <div class="cnc-card-header">
+                    <span>ВРЕМЯ</span>
+                </div>
+                <div class="cnc-time-grid">
+                    <div class="cnc-time-box">
+                        <span class="cnc-time-label">Прогноз</span>
+                        <span class="cnc-time-val" data-ref="time-estimated">00:00</span>
+                    </div>
+                    <div class="cnc-time-box">
+                        <span class="cnc-time-label">Прошло</span>
+                        <span class="cnc-time-val" data-ref="time-elapsed">00:00</span>
+                    </div>
+                    <div class="cnc-time-box">
+                        <span class="cnc-time-label">Остаток</span>
+                        <span class="cnc-time-val" data-ref="time-remaining">00:00</span>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Блок координат (X, Y, Z, A) -->
+            <div class="cnc-card">
+                <div class="cnc-card-header">
+                    <span>КООРДИНАТЫ ОСЕЙ (DRO)</span>
+                    <span class="cnc-header-hint">WPos / MPos (мм)</span>
+                </div>
+
+                <div class="cnc-dro-grid foam-dro-grid">
+                    <div class="cnc-dro-head">Ось</div>
+                    <div class="cnc-dro-head">Возвр.</div>
+                    <div class="cnc-dro-head">Рабочие (WPos)</div>
+                    <div class="cnc-dro-head">Машинные (MPos)</div>
+                    <div class="cnc-dro-head">Сброс</div>
+
+                    <!-- Ось X -->
+                    <div class="cnc-axis-label axis-x">X</div>
+                    <button class="cnc-btn-mini cnc-dro-cell axis-border-x" data-goto-zero="X">⇒ 0</button>
+                    <div class="cnc-dro-val cnc-dro-cell axis-border-x" data-ref="wpos-x">0.000</div>
+                    <div class="cnc-dro-sub cnc-dro-cell axis-border-x" data-ref="mpos-x">0.000</div>
+                    <button class="cnc-btn-mini cnc-dro-cell axis-border-x" data-zero="X">X=0</button>
+
+                    <!-- Ось Y -->
+                    <div class="cnc-axis-label axis-y">Y</div>
+                    <button class="cnc-btn-mini cnc-dro-cell axis-border-y" data-goto-zero="Y">⇒ 0</button>
+                    <div class="cnc-dro-val cnc-dro-cell axis-border-y" data-ref="wpos-y">0.000</div>
+                    <div class="cnc-dro-sub cnc-dro-cell axis-border-y" data-ref="mpos-y">0.000</div>
+                    <button class="cnc-btn-mini cnc-dro-cell axis-border-y" data-zero="Y">Y=0</button>
+
+                    <!-- Ось Z -->
+                    <div class="cnc-axis-label axis-z">Z</div>
+                    <button class="cnc-btn-mini cnc-dro-cell axis-border-z" data-goto-zero="Z">⇒ 0</button>
+                    <div class="cnc-dro-val cnc-dro-cell axis-border-z" data-ref="wpos-z">0.000</div>
+                    <div class="cnc-dro-sub cnc-dro-cell axis-border-z" data-ref="mpos-z">0.000</div>
+                    <button class="cnc-btn-mini cnc-dro-cell axis-border-z" data-zero="Z">Z=0</button>
+
+                    <!-- Ось A (поворотная или 4-я ось портала пенореза) -->
+                    <div class="cnc-axis-label axis-a">A</div>
+                    <button class="cnc-btn-mini cnc-dro-cell axis-border-a" data-goto-zero="A">⇒ 0</button>
+                    <div class="cnc-dro-val cnc-dro-cell axis-border-a" data-ref="wpos-a">0.000</div>
+                    <div class="cnc-dro-sub cnc-dro-cell axis-border-a" data-ref="mpos-a">0.000</div>
+                    <button class="cnc-btn-mini cnc-dro-cell axis-border-a" data-zero="A">A=0</button>
+                </div>
+
+                <!-- Быстрые перемещения для Лазера / Фрезера -->
+                <div class="cnc-quick-moves" data-ref="cnc-quick-moves">
+                    <button class="cnc-btn cnc-btn-blue" data-ref="btn-x0">G0 X0</button>
+                    <button class="cnc-btn cnc-btn-blue" data-ref="btn-y0">G0 Y0</button>
+                    <button class="cnc-btn cnc-btn-blue" data-ref="btn-probe">Z-Probe</button>
+                    <button class="cnc-btn cnc-btn-blue" data-ref="btn-zero-all">Zero All</button>
+                </div>
+
+                <!-- Быстрые перемещения для Пенореза -->
+                <div class="cnc-quick-moves" data-ref="foam-quick-moves" style="display: none;">
+                    <button class="cnc-btn cnc-btn-blue" data-ref="btn-home-work_xa">G0 X0 A0</button>
+                    <button class="cnc-btn cnc-btn-blue" data-ref="btn-home-work_yz">G0 Y0 Z0</button>
+                    <button class="cnc-btn cnc-btn-blue" data-ref="btn-sync-portals">XY = ZA</button>
+                    <button class="cnc-btn cnc-btn-blue" data-ref="btn-zero-all">Zero All</button>
+                </div>
+            </div>
+
+            <!-- Блок управления обработкой и инструментом -->
+            <div class="cnc-card">
+                <div class="cnc-card-header">
+                    <span>ОБРАБОТКА И ИНСТРУМЕНТ</span>
+                    <span data-ref="progress">0 / 0 строк (0%)</span>
+                </div>
+
+                <div class="cnc-run-controls">
+                    <button data-ref="btn-start" class="cnc-btn cnc-btn-green">
+                        <span style="font-size: 0.8em; vertical-align: 1px;">&#x25B6;&#xFE0E;</span> Старт
+                    </button>
+                    <button data-ref="btn-hold" class="cnc-btn cnc-btn-green">⏸ Пауза</button>
+                    <button data-ref="btn-resume" class="cnc-btn cnc-btn-green">⏯ Продолжить</button>
+                    <button data-ref="btn-cancel-job" class="cnc-btn cnc-btn-green">Сбросить</button>
+
+                    <!--
+                                        <button data-ref="btn-stop" class="cnc-btn cnc-btn-red">&#x26A0; Авария</button>
+                    -->
+                </div>
+
+                <div class="cnc-run-controls">
+                    <button data-ref="btn-m3" class="cnc-btn cnc-btn-purple">Вкл M3</button>
+                    <button data-ref="btn-m5" class="cnc-btn">Выкл M5</button>
+                    <button data-ref="btn-laser-focus" class="cnc-btn cnc-btn-orange" title="Слабый луч для прицеливания лазера (1%)">Фокус (1%)</button>
+                </div>
+
+                <div class="cnc-overrides">
+                    <div class="cnc-slider-row">
+                        <span>Подача (Feed): <b data-ref="lbl-feed">100%</b></span>
+                        <label>
+                            <input data-ref="rng-feed" type="range" min="10" max="200" step="10" value="100">
+                        </label>
+                        <button class="cnc-btn-mini" data-ref="btn-feed-100">100%</button>
+                    </div>
+
+                    <div class="cnc-slider-row" data-ref="spindle-override-row">
+                        <span>Мощность / RPM: <b data-ref="lbl-spindle">100%</b></span>
+                        <label>
+                            <input data-ref="rng-spindle" type="range" min="10" max="200" step="10" value="100">
+                        </label>
+                        <button class="cnc-btn-mini" data-ref="btn-spindle-100">100%</button>
+                    </div>
+
+                    <div class="cnc-slider-row" data-ref="wire-controls-box" style="display: none;">
+                        <span>Накал струны: <b data-ref="lbl-wire">70%</b></span>
+                        <label>
+                            <input data-ref="rng-wire" type="range" min="0" max="100" step="5" value="70">
+                        </label>
+                        <button class="cnc-btn-mini" data-ref="btn-wire-set">Set S</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок управления состоянием контроллера -->
+            <div class="cnc-card">
+                <div class="cnc-card-header">
+                    <span>УПРАВЛЕНИЕ СОСТОЯНИЕМ СТАНКА</span>
+                </div>
+
+                <div class="cnc-group">
+                    <span data-ref="badge" class="cnc-badge state-offline">OFFLINE</span>
+                    <button data-ref="btn-unlock" class="cnc-btn cnc-btn-blue">$X Unlock</button>
+                    <button data-ref="btn-home" class="cnc-btn cnc-btn-blue">$H Home</button>
+                    <button data-ref="btn-reset" class="cnc-btn cnc-btn-red">RESET</button>
+                </div>
+            </div>
+
+            <!-- Блок ручных переездов (JOG) -->
+            <div class="cnc-card">
+                <div class="cnc-card-header">
+                    <span>РУЧНОЕ ПЕРЕМЕЩЕНИЕ (JOG)</span>
+                    <span class="cnc-header-hint">XY / Z (A)</span>
+                </div>
+
+                <div class="cnc-group">
+                <button data-ref="btn-enable-jog" class="cnc-btn cnc-btn-blue foam-sync-btn">
+                    Удержание моторов
+                </button>
+
+                <button data-ref="btn-sync-jog" class="cnc-btn cnc-btn-blue foam-sync-btn" style="display: none;">
+                    Синхронно (XY + ZA)
+                </button>
+                </div>
+
+                <div data-ref="crosses-wrapper" class="foam-crosses-wrapper laser-jog-wrapper">
+                    <!-- Крестовина 1: XY -->
+                    <div class="foam-cross-box">
+                        <div class="foam-cross-title" data-ref="jog-title-1">Стол / Портал (XY)</div>
+                        <div class="foam-jog-cross">
+                            <div></div><button class="cnc-jog-btn" data-jog="Y+">Y+</button><div></div>
+                            <button class="cnc-jog-btn" data-jog="X+">X+</button>
+                            <button class="cnc-jog-btn cnc-jog-stop" data-ref="btn-jog-stop-1">STOP</button>
+                            <button class="cnc-jog-btn" data-jog="X-">X-</button>
+                            <div></div><button class="cnc-jog-btn" data-jog="Y-">Y-</button><div></div>
+                            <div></div><button class="cnc-jog-btn" data-ref="btn-jog-resume-1">Resume</button><div></div>
+                        </div>
+                    </div>
+
+                    <!-- Крестовина 2: Z и A -->
+                    <div class="foam-cross-box">
+                        <div class="foam-cross-title" data-ref="jog-title-2">Шпиндель Z / Ось A</div>
+                        <div class="foam-jog-cross">
+                            <div></div><button class="cnc-jog-btn axis-z-btn" data-jog="Z+">Z+</button><div></div>
+                            <button class="cnc-jog-btn axis-za-btnaxis-za-btn" data-jog="A+">A+</button>
+                            <button class="cnc-jog-btn cnc-jog-stop" data-ref="btn-jog-stop-2">STOP</button>
+                            <button class="cnc-jog-btn axis-za-btn" data-jog="A-">A-</button>
+                            <div></div><button class="cnc-jog-btn axis-z-btn" data-jog="Z-">Z-</button><div></div>
+                            <div></div><button class="cnc-jog-btn axis-z-btn" data-ref="btn-jog-resume-2">Resume</button><div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Строки шагов и скоростей подачи (X, Y, Z, A) -->
+                <div class="cnc-steps-container">
+                    <div class="cnc-step-row" data-axis="X">
+                        <span class="cnc-step-axis axis-x">X</span>
+                        <button class="cnc-step-btn" data-step="0.1">0.1</button>
+                        <button class="cnc-step-btn active" data-step="1">1</button>
+                        <button class="cnc-step-btn" data-step="10">10</button>
+                        <button class="cnc-step-btn" data-step="50">50</button>
+                        <button class="cnc-step-btn" data-step="100">100</button>
+                        <label class="cnc-row-feed">F <input data-ref="jog-feed-x" type="number" value="2500" step="100" class="cnc-feed-input"></label>
+                    </div>
+
+                    <div class="cnc-step-row" data-axis="Y">
+                        <span class="cnc-step-axis axis-y">Y</span>
+                        <button class="cnc-step-btn" data-step="0.1">0.1</button>
+                        <button class="cnc-step-btn active" data-step="1">1</button>
+                        <button class="cnc-step-btn" data-step="10">10</button>
+                        <button class="cnc-step-btn" data-step="50">50</button>
+                        <button class="cnc-step-btn" data-step="100">100</button>
+                        <label class="cnc-row-feed">F <input data-ref="jog-feed-y" type="number" value="2500" step="100" class="cnc-feed-input"></label>
+                    </div>
+
+                    <div class="cnc-step-row" data-axis="Z">
+                        <span class="cnc-step-axis axis-z">Z</span>
+                        <button class="cnc-step-btn" data-step="0.1">0.1</button>
+                        <button class="cnc-step-btn active" data-step="1">1</button>
+                        <button class="cnc-step-btn" data-step="10">10</button>
+                        <button class="cnc-step-btn" data-step="50">50</button>
+                        <button class="cnc-step-btn" data-step="100">100</button>
+                        <label class="cnc-row-feed">F <input data-ref="jog-feed-z" type="number" value="2500" step="100" class="cnc-feed-input"></label>
+                    </div>
+
+                    <div class="cnc-step-row" data-axis="A">
+                        <span class="cnc-step-axis axis-a">A</span>
+                        <button class="cnc-step-btn" data-step="0.1">0.1</button>
+                        <button class="cnc-step-btn active" data-step="1">1</button>
+                        <button class="cnc-step-btn" data-step="10">10</button>
+                        <button class="cnc-step-btn" data-step="50">50</button>
+                        <button class="cnc-step-btn" data-step="100">100</button>
+                        <label class="cnc-row-feed">F <input data-ref="jog-feed-a" type="number" value="2500" step="100" class="cnc-feed-input"></label>
+                    </div>
+                </div>
+
+                <div class="cnc-group">
+                    <label for="emg-feed-input" style="color: #DD0000; font-size: var(--cnc-font-size)">Аварийная F:</label>
+                    <input id="emg-feed-input"
+                           type="number"
+                           data-ref="emergency-feed"
+                           class="cnc-feed-input cnc-emergency-feed"
+                           value="200"
+                           min="10"
+                           max="2500"
+                           step="10"
+                           title="Скорость безопасного отвода инструмента / лазера (мм/мин)">
+                    <span style="color: #DD0000; font-size: var(--cnc-font-size)">мм/мин</span>
+                </div>
+
+
+            </div>
+
+            <div class="cnc-card">
+                <button class="cnc-btn cnc-btn-red cnc-btn-emergency-big" data-ref="btn-stop">&#x26A0; Авария</button>
+            </div>
+
+
+        </div>
+
+        <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА: Редактор G-code -->
+        <div class="cnc-col-center">
+
+            <!-- Карточка 3D-сцены -->
+            <div class="cnc-card cnc-viewer-card" data-ref="viewer-card">
+                <div class="cnc-card-header">
+                    <span>3D ТРАЕКТОРИЯ</span>
+                    <div class="cnc-group cnc-3d-toolbar">
+                        <!-- Перспективная проекция (трапеция / сходящиеся лучи) -->
+                        <button class="cnc-btn-mini cnc-icon-btn is-active-view" data-ref="btn-3d-proj-persp" title="Перспективная проекция">
+                            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+                                <polygon points="4,3 12,3 14.5,13 1.5,13"/>
+                                <line x1="8" y1="3" x2="8" y2="13"/>
+                                <line x1="2.8" y1="8" x2="13.2" y2="8"/>
+                            </svg>
+                        </button>
+
+                        <!-- Ортогональная проекция (ровная сетка без искажений) -->
+                        <button class="cnc-btn-mini cnc-icon-btn" data-ref="btn-3d-proj-ortho" title="Ортогональная проекция">
+                            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+                                <rect x="2.5" y="2.5" width="11" height="11"/>
+                                <line x1="8" y1="2.5" x2="8" y2="13.5"/>
+                                <line x1="2.5" y1="8" x2="13.5" y2="8"/>
+                            </svg>
+                        </button>
+
+                        <span class="cnc-toolbar-sep"></span>
+
+                        <!-- Вид 3D (изометрический куб) -->
+                        <button class="cnc-btn-mini cnc-icon-btn is-active-view" data-ref="btn-view-3d" title="Вид 3D (изометрия, вращение разрешено)">
+                            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+                                <polygon points="8,1.5 14,5 14,11 8,14.5 2,11 2,5"/>
+                                <polyline points="2,5 8,8.5 14,5"/>
+                                <line x1="8" y1="8.5" x2="8" y2="14.5"/>
+                            </svg>
+                        </button>
+
+                        <!-- Вид Сверху (подсвечена верхняя грань куба) -->
+                        <button class="cnc-btn-mini cnc-icon-btn" data-ref="btn-view-top" title="Вид сверху (XY)">
+                            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+                                <polygon points="8,1.5 14,5 8,8.5 2,5" fill="currentColor" fill-opacity="0.35"/>
+                                <polyline points="2,5 2,11 8,14.5 14,11 14,5"/>
+                                <line x1="8" y1="8.5" x2="8" y2="14.5"/>
+                            </svg>
+                        </button>
+
+                        <!-- Вид Спереди (подсвечена левая передняя грань куба) -->
+                        <button class="cnc-btn-mini cnc-icon-btn" data-ref="btn-view-front" title="Вид спереди (XZ)">
+                            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+                                <polygon points="2,5 8,8.5 8,14.5 2,11" fill="currentColor" fill-opacity="0.35"/>
+                                <polyline points="2,5 8,1.5 14,5 14,11 8,14.5"/>
+                                <line x1="8" y1="8.5" x2="14" y2="5"/>
+                            </svg>
+                        </button>
+
+                        <!-- Вид Сбоку (подсвечена правая грань куба — плоскость порталов) -->
+<!--
+                        <button class="cnc-btn-mini cnc-icon-btn" data-ref="btn-view-side" title="Вид сбоку (YZ — плоскость порталов)">
+                            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+                                <polygon points="8,8.5 14,5 14,11 8,14.5" fill="currentColor" fill-opacity="0.35"/>
+                                <polyline points="8,14.5 2,11 2,5 8,1.5 14,5"/>
+                                <line x1="2" y1="5" x2="8" y2="8.5"/>
+                            </svg>
+                        </button>
+-->
+
+                        <!-- Вид Сбоку слева (-X — нулевой портал) -->
+                        <button class="cnc-btn-mini cnc-icon-btn" data-ref="btn-view-side-left" title="Вид сбоку слева (-X — нулевой портал)">
+                            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+                                <polygon points="2,5 8,8.5 8,14.5 2,11" fill="currentColor" fill-opacity="0.35"/>
+                                <polyline points="2,5 8,1.5 14,5 14,11 8,14.5"/>
+                                <line x1="8" y1="8.5" x2="14" y2="5"/>
+                                <polyline points="4.5,7 6.5,8.2 4.5,9.4" stroke-width="1.2"/>
+                            </svg>
+                        </button>
+
+                        <!-- Вид Сбоку справа (+X — правый портал) -->
+                        <button class="cnc-btn-mini cnc-icon-btn" data-ref="btn-view-side" title="Вид сбоку справа (+X — правый портал)">
+                            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+                                <polygon points="8,8.5 14,5 14,11 8,14.5" fill="currentColor" fill-opacity="0.35"/>
+                                <polyline points="8,14.5 2,11 2,5 8,1.5 14,5"/>
+                                <line x1="2" y1="5" x2="8" y2="8.5"/>
+                                <polyline points="11.5,7 9.5,8.2 11.5,9.4" stroke-width="1.2"/>
+                            </svg>
+                        </button>
+
+
+
+
+
+
+                        <span class="cnc-toolbar-sep"></span>
+
+                        <!-- Вписать деталь в экран (прицел / рамка фокусировки) -->
+                        <button class="cnc-btn-mini cnc-icon-btn" data-ref="btn-3d-reset" title="Вписать деталь в экран">
+                            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                                <polyline points="2,5.5 2,2 5.5,2"/>
+                                <polyline points="10.5,2 14,2 14,5.5"/>
+                                <polyline points="14,10.5 14,14 10.5,14"/>
+                                <polyline points="5.5,14 2,14 2,10.5"/>
+                                <circle cx="8" cy="8" r="2"/>
+                            </svg>
+                        </button>
+
+                        <!-- Свернуть / Развернуть окно -->
+<!--                        <button class="cnc-btn-mini cnc-icon-btn" data-ref="btn-3d-toggle" title="Свернуть/развернуть 3D-окно">
+                            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3.5,10 8,5.5 12.5,10"/>
+                            </svg>
+                        </button>-->
+                    </div>
+                </div>
+
+                <div class="cnc-three-stage">
+                    <div class="cnc-three-wrapper" data-ref="three-container"></div>
+                    <div class="cnc-3d-bounds-overlay" data-ref="gcode-bounds-overlay"></div>
+                </div>
+
+            </div>
+
+            <!-- Перетаскиваемый разделитель -->
+            <div class="cnc-v-splitter" data-ref="center-splitter" title="Потяните, чтобы изменить пропорции 3D и редактора"></div>
+
+
+
+            <div class="cnc-card cnc-gcode-card">
+                <div class="cnc-card-header">
+
+                    <div style="display: flex; align-items: center; gap: 4px; margin-left: 10px; margin-right: auto;">
+                        <button data-ref="btn-start" class="cnc-btn cnc-btn-green">
+                            <span style="font-size: 0.8em; vertical-align: 1px;">&#x25B6;&#xFE0E;</span> Старт
+                        </button>
+                        <button data-ref="btn-hold" class="cnc-btn cnc-btn-green">⏸ Пауза</button>
+                        <button data-ref="btn-resume" class="cnc-btn cnc-btn-green">⏯ Продолжить</button>
+                        <button data-ref="btn-cancel-job" class="cnc-btn cnc-btn-green">Сброс</button>
+                        <button data-ref="btn-gcode-home" class="cnc-btn cnc-btn-green">Home</button>
+                        <button data-ref="btn-gcode-end" class="cnc-btn cnc-btn-green">End</button>
+<!--
+                        <button data-ref="btn-stop" class="cnc-btn cnc-btn-red">&#x26A0; Авария</button>
+-->
+                    </div>
+
+
+                    <div class="cnc-group">
+                        <span class="cnc-header-hint" data-ref="gcode-lines">0 строк</span>
+                        <button class="cnc-btn cnc-btn-blue" data-ref="btn-gcode-open">Файл</button>
+                        <button class="cnc-btn cnc-btn-blue" data-ref="btn-gcode-save">Сохранить</button>
+                        <button class="cnc-btn cnc-btn-blue" data-ref="btn-gcode-clear">Очистить</button>
+                        <button class="cnc-btn cnc-btn-blue" data-ref="btn-gcode-swap" title="Парно переименовать оси в тексте программы по правилам из Настроек">SWAP</button>
+                        <button class="cnc-btn cnc-btn-blue" data-ref="btn-gcode-fix-feed" title="Пересчитать подачу F для четырёх осей">&#8730 2</button>
+                        <button class="cnc-btn cnc-btn-blue" data-ref="btn-gcode-fix-feed-undo" title="Отменить подачу F для четырёх осей">Undo&#8730 2</button>
+
+                    </div>
+                </div>
+                <div class="cnc-ace-wrapper" data-ref="ace-container"></div>
+            </div>
+
+
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: Консоль GRBL / INECTRA (MDI) -->
+        <div class="cnc-col-right">
+            <div class="cnc-card cnc-console-card">
+                <div class="cnc-card-header">
+                    <span>КОНСОЛЬ КОНТРОЛЛЕРА</span>
+                    <div class="cnc-group">
+                        <button class="cnc-btn cnc-btn-blue" data-ref="btn-clear">Очистить</button>
+                    </div>
+                </div>
+                <div class="cnc-mdi-bar">
+                    <label>
+                        <input data-ref="mdi-input" type="text" placeholder="Команда (G0 X10 Y10, M3 S1000, $$)..." />
+                    </label>
+                    <button data-ref="btn-send" class="cnc-btn cnc-btn-blue">Отправить</button>
+                </div>
+
+                <div data-ref="log" class="cnc-console-log"></div>
+            </div>
+        </div>
+    </div>
+</div>

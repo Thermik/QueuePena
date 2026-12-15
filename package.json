@@ -1,0 +1,47 @@
+{
+  "name": "queuepena",
+  "version": "1.0.0",
+  "description": "CNC Control Panel — приложение для подготовки 4-осевого G-code, 3D-визуализации траектории и управления станком ЧПУ",
+  "author": "Thermik",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com"
+  },
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:start": "vite build && electron .",
+    "electron:build": "vite build && electron-builder --win"
+  },
+  "build": {
+    "appId": "ru.cnc.controlpanel",
+    "productName": "CNC Control Panel",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    }
+  },
+  "dependencies": {
+    "ace-builds": "^1.45.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "vite": "^8.4.1"
+  }
+}

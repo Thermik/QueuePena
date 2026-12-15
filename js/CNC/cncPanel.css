@@ -1,0 +1,1389 @@
+/* js/CNC/cncPanel.css */
+
+
+
+
+@font-face {
+    font-family: 'GothicCustom';
+    src: url('../../public/font/GOTHIC.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../../public/font/Manrope-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../../public/font/Montserrat-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('../../public/font/roboto-light-webfont.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+
+/* =========================================================
+   РЕДАКТОР G-CODE (ACE)
+   ========================================================= */
+.cnc-ace-wrapper .ace_text-layer {
+    color: #abb2bf !important;
+    opacity: 0.95;
+}
+
+.cnc-ace-wrapper .ace_gutter {
+    color: #636d83 !important;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Высота и позиция #FrameCNC_Control задаются в основном CSS (calc(100vh - 92px)) */
+#FrameCNC_Control {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+:root {
+    --left-panel-width: 380px;
+
+/*    --tp-base-font-family: Manrope;
+    --tp-base-background-color: hsl(210, 12%, 16%);
+    --tp-base-shadow-color: hsla(0, 0%, 0%, 0.2);
+    --tp-button-background-color: hsla(0, 0%, 30%, 1.0);
+    --tp-button-background-color-active: hsl(0, 1%, 33%);
+    --tp-button-background-color-focus: hsl(0, 1%, 33%);
+    --tp-button-background-color-hover: hsl(0, 1%, 33%);
+    --tp-button-foreground-color: hsl(280, 22%, 92%);
+    --tp-container-foreground-color: hsl(280, 22%, 92%);
+    --tp-label-foreground-color: hsl(280, 22%, 92%);
+    --tp-font-weight: 200 !important;
+    --tp-dfwv-border: #02f6ca;
+
+    --tp-container-background-color: hsla(0, 0%, 0%, 0.3);
+    --tp-container-background-color-active: hsla(0, 0%, 0%, 0.6);
+    --tp-container-background-color-focus: hsla(0, 0%, 0%, 0.5);
+    --tp-container-background-color-hover: hsl(210, 12%, 16%);
+
+    --tp-groove-foreground-color: hsla(0, 0%, 0%, 0.2);
+    --tp-input-background-color: hsla(0, 0%, 0%, 0.3);
+    --tp-input-background-color-active: hsla(0, 0%, 0%, 0.6);
+    --tp-input-background-color-focus: hsla(0, 0%, 0%, 0.5);
+    --tp-input-background-color-hover: hsla(0, 0%, 0%, 0.4);
+    --tp-input-foreground-color: hsl(0, 0%, 100%);
+    --tp-monitor-background-color: hsla(0, 0%, 0%, 0.3);
+    --tp-monitor-foreground-color: hsla(0, 0%, 100%, 0.3);*/
+
+    --color-white: #FFFFFF;
+    --color-red: #DD0000;
+    --color-blue: #24C7ED;
+    --color-purple: #b26ad6;
+    --color-grey: #b26ad6;
+    --color-green: #02f6ca;
+    --color-green-brigth: #25fa70;
+    --color-green-dark: #02fdfd;
+    --color-orange: #ff6600;
+    --color-yellow: #f6be04;
+    --color-blue-grey: #12508e;
+    --color-blue-darkgrey: #035c71;
+    --color-red-al: #f44776;
+    --color-red-dark: #750221;
+    --color-red-crimson: #bd0c2f;
+
+    --dxf-vuer-primary-color: #1040b0;
+    --dxf-vuer-error-color: #f44336;
+    --dxf-vuer-bg-color: #fafafa;
+    --dxf-vuer-text-color: #212121;
+    --dxf-vuer-text-secondary: #757575;
+    --dxf-vuer-border-color: #e0e0e0;
+    --dxf-vuer-border-radius: 4px;
+    --dxf-vuer-spacing-xs: 4px;
+    --dxf-vuer-spacing-sm: 8px;
+    --dxf-vuer-spacing-md: 16px;
+    --dxf-vuer-spacing-lg: 24px;
+
+    --main-background-color: #2E3440;
+    --main-background-grey-color: #606680;
+}
+
+/* =========================================================
+   ТЕМЫ ОФОРМЛЕНИЯ CNC-ПАНЕЛЕЙ (default / orange / blue)
+   ========================================================= */
+.cnc-root {
+    --cnc-font-size: 13px;
+
+    /* Тема по умолчанию (Цветная) */
+    --cnc-accent: #24C7ED;
+    --cnc-accent-2: #ff6600;
+    --cnc-accent-bg: rgba(36, 199, 237, 0.14);
+    --cnc-accent-2-bg: rgba(255, 102, 0, 0.14);
+    --cnc-title-color: #02f6ca;
+    --cnc-time-color: #24C7ED;
+    --cnc-jog-border: #24C7ED;
+    --cnc-dro-border: #24C7ED;
+    --cnc-btn-green-border: #25fa70;
+    --cnc-btn-green-text: #24C7ED;
+    --cnc-btn-blue-border: #24C7ED;
+    --cnc-btn-blue-text: #24C7ED;
+    --cnc-btn-orange-border: #ff6600;
+    --cnc-btn-orange-text: #ff6600;
+    --cnc-btn-yellow-border: #f6be04;
+    --cnc-btn-yellow-text: #f6be04;
+    --cnc-btn-purple-border: #b26ad6;
+    --cnc-btn-purple-text: #b26ad6;
+
+    --cnc-idle-color: #25fa70;
+    --cnc-idle-bg: rgba(37, 250, 112, 0.1);
+
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #31363B;
+    color: #FFFFFF;
+    font-family: 'Montserrat', monospace;
+    font-size: var(--cnc-font-size);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Оранжевая тема # ff6600*/
+.cnc-root[data-theme="orange"] {
+
+    --cnc-accent-darkorange: #ff6f0c;
+
+    --cnc-accent: var(--cnc-accent-darkorange);
+    --cnc-accent-2: #aa4501;
+    --cnc-accent-bg: rgba(255, 102, 0, 0.16);
+    --cnc-accent-2-bg: rgba(255, 102, 0, 0.16);
+    --cnc-title-color: var(--cnc-accent-darkorange);
+    --cnc-time-color: var(--cnc-accent-darkorange);
+    --cnc-jog-border: var(--cnc-accent-darkorange);
+    --cnc-dro-border: var(--cnc-accent-darkorange);
+    --cnc-btn-green-border: var(--cnc-accent-darkorange);
+    --cnc-btn-green-text: var(--cnc-accent-darkorange);
+    --cnc-btn-blue-border: var(--cnc-accent-darkorange);
+    --cnc-btn-blue-text: var(--cnc-accent-darkorange);
+    --cnc-btn-orange-border: var(--cnc-accent-darkorange);
+    --cnc-btn-orange-text: var(--cnc-accent-darkorange);
+    --cnc-btn-yellow-border: var(--cnc-accent-darkorange);
+    --cnc-btn-yellow-text: var(--cnc-accent-darkorange);
+    --cnc-btn-purple-border: var(--cnc-accent-darkorange);
+    --cnc-btn-purple-text: var(--cnc-accent-darkorange);
+
+    --cnc-idle-color: var(--cnc-accent-darkorange);
+    --cnc-idle-bg: rgba(255, 111, 12, 0.14);
+
+}
+
+/* Голубая тема */
+.cnc-root[data-theme="blue"] {
+    --cnc-accent: #24C7ED;
+    --cnc-accent-2: #24C7ED;
+    --cnc-accent-bg: rgba(36, 199, 237, 0.16);
+    --cnc-accent-2-bg: rgba(36, 199, 237, 0.16);
+    --cnc-title-color: #24C7ED;
+    --cnc-time-color: #24C7ED;
+    --cnc-jog-border: #24C7ED;
+    --cnc-dro-border: #24C7ED;
+    --cnc-btn-green-border: #24C7ED;
+    --cnc-btn-green-text: #24C7ED;
+    --cnc-btn-blue-border: #24C7ED;
+    --cnc-btn-blue-text: #24C7ED;
+    --cnc-btn-orange-border: #24C7ED;
+    --cnc-btn-orange-text: #24C7ED;
+    --cnc-btn-yellow-border: #24C7ED;
+    --cnc-btn-yellow-text: #24C7ED;
+    --cnc-btn-purple-border: #24C7ED;
+    --cnc-btn-purple-text: #24C7ED;
+
+    --cnc-idle-color: #24C7ED;
+    --cnc-idle-bg: rgba(36, 199, 237, 0.14);
+
+}
+
+/* =========================================================
+   ВЕРХНЯЯ ПАНЕЛЬ ПОДКЛЮЧЕНИЯ И РЕЖИМОВ
+   ========================================================= */
+.cnc-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 10px;
+    background: var(--main-background-color, #2E3440);
+    border-bottom: 1px solid #000;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cnc-title {
+    /*font-weight: 600;*/
+    color: var(--cnc-title-color);
+    letter-spacing: 0.5px;
+    margin-right: 8px;
+}
+
+.cnc-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cnc-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #1f242d;
+    padding: 2px;
+    border-radius: 3px;
+    border: 1px solid #3b4252;
+}
+
+.cnc-mode-btn {
+    padding: 3px 10px;
+    border-color: transparent;
+    background: transparent;
+    color: #9aa5b1;
+}
+
+.cnc-mode-btn:hover:not(:disabled) {
+    color: #ffffff;
+    background: #2b313c;
+}
+
+/* Цвета активных режимов в цветной теме */
+.cnc-mode-btn.is-mode-active[data-ref="btn-mode-laser"] {
+    background: rgba(178, 106, 214, 0.22);
+    border-color: #b26ad6;
+    color: #e2b8f7;
+    /*font-weight: 600;*/
+}
+
+.cnc-mode-btn.is-mode-active[data-ref="btn-mode-mill"] {
+    background: rgba(36, 199, 237, 0.22);
+    border-color: #24C7ED;
+    color: #9be8fa;
+    /*font-weight: 600;*/
+}
+
+.cnc-mode-btn.is-mode-active[data-ref="btn-mode-foam-l"],
+.cnc-mode-btn.is-mode-active[data-ref="btn-mode-foam"] {
+    background: rgba(255, 102, 0, 0.22);
+    border-color: #ff6600;
+    color: #ffad75;
+    /*font-weight: 600;*/
+}
+
+/* Перекраска активных режимов в моно-темах (оранжевая / голубая) */
+.cnc-root[data-theme="orange"] .cnc-mode-btn.is-mode-active,
+.cnc-root[data-theme="blue"] .cnc-mode-btn.is-mode-active {
+    background: var(--cnc-accent-bg);
+    border-color: var(--cnc-accent);
+    color: var(--cnc-accent);
+    /*font-weight: 600;*/
+}
+
+/* =========================================================
+   КНОПКИ, ПОЛЯ ВВОДА И СЕЛЕКТЫ
+   ========================================================= */
+.cnc-btn,
+.cnc-btn-mini {
+    font-family: 'Montserrat', sans-serif;
+    color: #FFFFFF;
+    border: 1px solid #606680;
+    border-radius: 2px;
+    margin: 0;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.cnc-btn {
+    font-size: var(--cnc-font-size);
+    background: var(--main-background-color, #2E3440);
+    padding: 3px 10px;
+}
+
+.cnc-btn:hover:not(:disabled) {
+    background: #3b4252;
+}
+
+.cnc-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.cnc-btn-mini {
+    font-size: var(--cnc-font-size);
+    background: #24292E;
+    padding: 2px 7px;
+}
+
+.cnc-btn-mini:hover {
+    border-color: var(--cnc-accent);
+}
+
+.cnc-btn-mini.is-active-view,
+.cnc-icon-btn.is-active-view {
+    border-color: var(--cnc-accent);
+    color: var(--cnc-accent);
+    background: var(--cnc-accent-bg);
+    /*font-weight: 600;*/
+}
+
+.cnc-btn-green  { border-color: var(--cnc-btn-green-border);  color: var(--cnc-btn-green-text); }
+.cnc-btn-red    { border-color: var(--color-red, #DD0000);   color: var(--cnc-accent); }
+.cnc-btn-blue   { border-color: var(--cnc-btn-blue-border);   color: var(--cnc-btn-blue-text); }
+.cnc-btn-orange { border-color: var(--cnc-btn-orange-border); color: var(--cnc-btn-orange-text); }
+.cnc-btn-yellow { border-color: var(--cnc-btn-yellow-border); color: var(--cnc-btn-yellow-text); }
+.cnc-btn-purple { border-color: var(--cnc-btn-purple-border); color: var(--cnc-btn-purple-text); }
+
+.cnc-select,
+.cnc-num-input,
+.cnc-search-input {
+    background: #24292E;
+    color: #FFFFFF;
+    border: 1px solid #606680;
+    border-radius: 2px;
+    font-family: 'Montserrat', monospace;
+    font-size: var(--cnc-font-size);
+}
+
+.cnc-select,
+.cnc-num-input {
+    padding: 4px 6px;
+}
+
+.cnc-num-input {
+    width: 65px;
+    text-align: right;
+}
+
+.cnc-search-input {
+    width: 210px;
+    padding: 4px 8px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.cnc-search-input:focus {
+    outline: none;
+    border-color: var(--cnc-accent);
+}
+
+/* Бейдж состояния контроллера */
+.cnc-badge {
+    padding: 3px 9px;
+    border-radius: 2px;
+    font-weight: normal;
+    letter-spacing: 0.8px;
+    border: 1px solid;
+}
+
+.state-offline { color: #888; border-color: #555; background: #24292E; }
+
+
+.state-idle {
+    color: var(--cnc-idle-color);
+    border-color: var(--cnc-idle-color);
+    background: var(--cnc-idle-bg);
+}
+
+.state-run     { color: #24C7ED; border-color: #24C7ED; background: rgba(36, 199, 237, 0.1); }
+.state-hold    { color: #f6be04; border-color: #f6be04; background: rgba(246, 190, 4, 0.1); }
+.state-alarm   { color: #DD0000; border-color: #DD0000; background: rgba(221, 0, 0, 0.2); }
+/* =========================================================
+ОСНОВНАЯ СЕТКА РАБОЧЕЙ ОБЛАСТИ
+========================================================= */
+.cnc-workspace {
+    display: grid;
+    grid-template-columns: 420px minmax(280px, 1fr) 310px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 6px;
+    padding: 6px;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+.cnc-col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.cnc-col-center,
+.cnc-col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+/* Карточки */
+.cnc-card {
+    background: var(--main-background-color, #2E3440);
+    border: 1px solid #1b1f27;
+    border-radius: 2px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-shrink: 0;
+}
+.cnc-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #3b4252;
+    padding-bottom: 3px;
+    color: var(--cnc-accent);
+    font-size: var(--cnc-font-size);
+    /*font-weight: 600;*/
+}
+.cnc-header-hint {
+    font-size: var(--cnc-font-size);
+    font-weight: normal;
+    color: #9aa5b1;
+}
+/* Цвета осей */
+.axis-x { color: #ff5555; }
+.axis-y { color: #25fa70; }
+.axis-z { color: #24C7ED; }
+.axis-a { color: var(--color-orange, #ff6600); }
+.cnc-root[data-theme="orange"] .axis-x,
+.cnc-root[data-theme="orange"] .axis-y,
+.cnc-root[data-theme="orange"] .axis-z,
+.cnc-root[data-theme="orange"] .axis-a,
+.cnc-root[data-theme="blue"] .axis-x,
+.cnc-root[data-theme="blue"] .axis-y,
+.cnc-root[data-theme="blue"] .axis-z,
+.cnc-root[data-theme="blue"] .axis-a {
+    color: var(--cnc-accent);
+}
+/* =========================================================
+СЧЁТЧИКИ ВРЕМЕНИ И ТАБЛИЦА КООРДИНАТ (DRO)
+========================================================= */
+.cnc-time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+.cnc-time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #24292E;
+    border: 1px solid var(--cnc-accent-2);
+    border-radius: 2px;
+    padding: 3px 6px;
+}
+.cnc-time-label {
+    font-size: var(--cnc-font-size);
+    color: #9aa5b1;
+}
+.cnc-time-val {
+    font-family: Prosto, 'Montserrat', monospace;
+    font-size: calc(var(--cnc-font-size) + 1px);
+    /*font-weight: 600;*/
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--cnc-time-color);
+}
+.foam-dro-grid {
+    display: grid;
+    grid-template-columns: 28px 46px 1fr 1fr 48px;
+    align-items: center;
+    gap: 3px 5px;
+}
+.cnc-dro-head {
+    font-size: var(--cnc-font-size);
+    color: #9aa5b1;
+}
+.cnc-axis-label {
+    font-size: 13px;
+    font-weight: normal;
+    text-align: center;
+}
+.foam-dro-grid .cnc-dro-cell {
+    height: 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    font-family: Prosto, 'Montserrat', monospace;
+    font-size: var(--cnc-font-size);
+    font-weight: normal;
+    padding: 0 7px;
+    border-radius: 2px;
+}
+.cnc-dro-val {
+    background: #1f242d;
+    border: 1px solid #3b4252;
+}
+.cnc-dro-sub {
+    background: #24292E;
+    border: 1px solid #2f3542;
+    color: #9aa5b1;
+}
+.foam-dro-grid .cnc-dro-val {
+    justify-content: flex-end;
+    color: #FFFFFF;
+}
+.foam-dro-grid .cnc-dro-sub {
+    justify-content: flex-end;
+    color: #9aa5b1;
+}
+.foam-dro-grid .cnc-btn-mini {
+    justify-content: center;
+    padding: 0 4px;
+}
+.foam-dro-grid .cnc-btn-mini:hover {
+    background: #3b4252;
+}
+.foam-dro-grid .axis-border-x,
+.foam-dro-grid .axis-border-y,
+.foam-dro-grid .axis-border-z,
+.foam-dro-grid .axis-border-a {
+    border-color: var(--cnc-dro-border);
+}
+.cnc-quick-moves {
+    display: flex;
+    gap: 5px;
+}
+.cnc-quick-moves .cnc-btn {
+    flex: 1;
+    padding: 2px 6px;
+}
+/* =========================================================
+УПРАВЛЕНИЕ ПРОГРАММОЙ, КОРРЕКЦИИ И JOG
+========================================================= */
+.cnc-run-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+.cnc-overrides {
+    flex-direction: column;
+    gap: 4px;
+    display: none;
+}
+.cnc-slider-row {
+    display: grid;
+    grid-template-columns: 165px 1fr 48px;
+    align-items: center;
+    gap: 8px;
+}
+.cnc-slider-row input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #1f242d;
+    border: 1px solid #606680;
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+}
+.cnc-slider-row input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 2px;
+    height: 6px;
+    background: var(--cnc-accent-2);
+    box-shadow: -300px 0 0 300px var(--cnc-accent-2);
+}
+.cnc-slider-row input[type="range"]::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    border: none;
+}
+.cnc-slider-row input[type="range"]::-moz-range-progress {
+    background: var(--cnc-accent-2);
+    height: 6px;
+}
+.foam-sync-btn {
+    width: 100%;
+    /*font-weight: 600;*/
+    letter-spacing: 0.4px;
+    padding: 2px 8px;
+}
+.foam-sync-btn.sync-active {
+    border-color: var(--cnc-accent-2);
+    color: var(--cnc-accent-2);
+    background: var(--cnc-accent-2-bg);
+}
+.foam-crosses-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0;
+}
+.foam-crosses-wrapper.sync-active .foam-cross-box {
+    border-color: var(--cnc-accent-2);
+    box-shadow: inset 0 0 6px var(--cnc-accent-2-bg);
+}
+.foam-cross-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #24292E;
+    border: 1px solid #1b1f27;
+    border-radius: 2px;
+    padding: 4px;
+    gap: 3px;
+}
+.foam-cross-title {
+    font-size: var(--cnc-font-size);
+    /*font-weight: 600;*/
+    color: #9aa5b1;
+}
+.foam-jog-cross {
+    display: grid;
+    grid-template-columns: repeat(3, 58px);
+    grid-template-rows: repeat(3, 30px);
+    gap: 3px;
+}
+.cnc-jog-btn {
+    width: 58px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    background: #24292E;
+    color: #FFF;
+    border: 1px solid var(--cnc-jog-border);
+    border-radius: 2px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: var(--cnc-font-size);
+    font-weight: normal;
+    cursor: pointer;
+}
+.cnc-jog-btn:hover { background: #3b4252; }
+.cnc-jog-btn:active { background: var(--cnc-jog-border); color: #000; }
+
+.cnc-jog-stop {
+    border-color: #DD0000;
+    color: #DD0000;
+    font-size: var(--cnc-font-size);
+    font-weight: 600;
+}
+.axis-za-btn {
+    border-color: var(--cnc-jog-border);
+}
+.laser-root .cnc-jog-btn.axis-z-btn {
+    width: 52px;
+    height: 24px;
+    border-color: var(--cnc-jog-border);
+}
+.foam-cross-box .cnc-btn {
+    padding: 2px 8px;
+    font-size: var(--cnc-font-size);
+}
+/* Аварийный режим JOG и кнопка Авария */
+.foam-crosses-wrapper.emergency-jog-active .foam-cross-box {
+    border-color: #DD0000;
+    background: rgba(221, 0, 0, 0.12);
+    box-shadow: inset 0 0 8px rgba(221, 0, 0, 0.35);
+}
+.foam-crosses-wrapper.emergency-jog-active .cnc-jog-btn:not(.cnc-jog-stop) {
+    border-color: #DD0000;
+    color: #DD0000;
+}
+.cnc-feed-input.cnc-emergency-feed {
+    border-color: #DD0000;
+    color: #ffffff;
+}
+.cnc-feed-input.cnc-emergency-feed:focus {
+    outline: none;
+    border-color: #DD0000;
+    box-shadow: 0 0 4px rgba(221, 0, 0, 0.45);
+}
+.cnc-btn-emergency-big {
+    width: 140px;
+    height: 60px;
+    flex-shrink: 0;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 2px solid #DD0000;
+    border-radius: 4px;
+    color: #DD0000;
+}
+.cnc-btn-emergency-big:hover:not(:disabled) {
+    background: rgba(221, 0, 0, 0.32);
+    color: #ffffff;
+}
+/* Шаги и скорости подач по осям */
+.cnc-steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-top: 1px solid #3b4252;
+    padding-top: 4px;
+}
+.cnc-step-row {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+.cnc-step-axis {
+    width: 20px;
+    font-size: var(--cnc-font-size);
+    font-weight: normal;
+    flex-shrink: 0;
+}
+.cnc-step-btn {
+    width: 55px;
+    background: #24292E;
+    color: #ccc;
+    border: 1px solid #4c566a;
+    border-radius: 2px;
+    padding: 1px 0;
+    margin: 0;
+    font-family: Prosto, serif;
+    font-size: var(--cnc-font-size);
+    text-align: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.cnc-step-btn:hover {
+    background: #3b4252;
+}
+.cnc-step-btn.active {
+    border-color: var(--cnc-accent-2);
+    color: var(--cnc-accent-2);
+    background: var(--cnc-accent-2-bg);
+}
+.cnc-row-feed {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #9aa5b1;
+    font-size: var(--cnc-font-size);
+}
+.cnc-feed-input {
+    width: 56px;
+    background: #24292E;
+    color: #FFFFFF;
+    border: 1px solid #606680;
+    border-radius: 2px;
+    padding: 1px 4px;
+    font-family: Prosto, serif;
+    font-size: var(--cnc-font-size);
+    text-align: right;
+}
+.cnc-feed-input:focus {
+    outline: none;
+    border-color: var(--cnc-accent);
+}
+/* =========================================================
+3D-СЦЕНА, РАЗДЕЛИТЕЛЬ, РЕДАКТОР G-КОДА И КОНСОЛЬ
+========================================================= */
+.cnc-viewer-card {
+    flex: 1 1 55%;
+    flex-shrink: 1;
+    min-height: 90px;
+}
+.cnc-gcode-card {
+    flex: 1 1 45%;
+    flex-shrink: 1;
+    min-height: 110px;
+}
+.cnc-console-card {
+    flex: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+.cnc-viewer-card.is-collapsed {
+    flex: 0 0 auto !important;
+    min-height: 0;
+}
+.cnc-viewer-card.is-collapsed .cnc-three-wrapper {
+    display: none;
+}
+.cnc-viewer-card.is-collapsed [data-ref="btn-3d-toggle"] svg {
+    transform: rotate(180deg);
+}
+.cnc-three-stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.cnc-three-wrapper {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    background: #1a1e24;
+    border: 1px solid #15181e;
+    overflow: hidden;
+}
+.cnc-three-wrapper canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    outline: none;
+}
+.cnc-3d-bounds-overlay {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 20;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 8px;
+    background: rgba(26, 30, 36, 0.75);
+    border: 1px solid var(--cnc-accent);
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: var(--cnc-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    color: var(--cnc-accent);
+    backdrop-filter: blur(2px);
+}
+.cnc-3d-bounds-row {
+    white-space: pre;
+}
+.cnc-3d-toolbar {
+    gap: 3px;
+}
+.cnc-toolbar-sep {
+    width: 1px;
+    height: 14px;
+    background: #4c566a;
+    margin: 0 2px;
+}
+.cnc-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 22px;
+    padding: 2px 0 0 0;
+    box-sizing: border-box;
+    line-height: 0;
+}
+.cnc-icon-btn svg {
+    display: block;
+    pointer-events: none;
+    transition: transform 0.15s ease;
+}
+/* Горизонтальный разделитель между 3D и редактором G-кода */
+.cnc-v-splitter {
+    height: 6px;
+    flex-shrink: 0;
+    cursor: row-resize;
+    background: #24292E;
+    border: 1px solid #1b1f27;
+    border-radius: 2px;
+    position: relative;
+    transition: background 0.15s, border-color 0.15s;
+}
+.cnc-v-splitter::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 2px;
+    background: #606680;
+    border-radius: 1px;
+}
+.cnc-v-splitter:hover,
+.cnc-v-splitter.is-dragging {
+    background: var(--cnc-accent-bg);
+    border-color: var(--cnc-accent);
+}
+.cnc-v-splitter:hover::after,
+.cnc-v-splitter.is-dragging::after {
+    background: var(--cnc-accent);
+}
+.cnc-v-splitter.is-hidden {
+    display: none;
+}
+.cnc-ace-wrapper {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border: 1px solid #15181e;
+    font-size: 13px;
+}
+.cnc-mdi-bar {
+    display: flex;
+    gap: 6px;
+}
+.laser-root .cnc-mdi-bar label,
+.foam-root .cnc-mdi-bar label,
+.unified-root .cnc-mdi-bar label {
+    flex: 1;
+    display: flex;
+}
+.cnc-mdi-bar input {
+    flex: 1;
+    min-width: 0;
+    background: #24292E;
+    color: #FFF;
+    border: 1px solid #606680;
+    border-radius: 2px;
+    padding: 5px 8px;
+    font-family: monospace;
+    font-size: var(--cnc-font-size);
+}
+.cnc-mdi-bar input:focus {
+    outline: none;
+    border-color: var(--cnc-accent);
+}
+.cnc-console-log {
+    flex: 1;
+    min-height: 0;
+    background: #1d2128;
+    border: 1px solid #15181e;
+    padding: 6px 8px;
+    font-family: monospace;
+    font-size: var(--cnc-font-size);
+    color: #d8dee9;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    line-height: 1.35;
+}
+/* Подсветка строк в Ace Editor */
+.ace_gcode_sent_line {
+    position: absolute;
+    background: rgba(37, 250, 112, 0.12);
+    border-left: 2px solid #25fa70;
+}
+.ace_gcode_active_line {
+    position: absolute;
+    background: var(--cnc-accent-2-bg);
+    border-left: 3px solid var(--cnc-accent-2);
+}
+/* Блокировка элементов 4-й оси на 3-осевом станке */
+.cnc-step-row.is-disabled,
+.is-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    filter: grayscale(0.6);
+}
+/* =========================================================
+СТРАНИЦА КОНФИГУРАЦИИ (configPanel.html)
+========================================================= */
+.cfg-workspace {
+    grid-template-columns: 390px 1fr;
+    overflow-y: auto;
+}
+.cfg-col-table {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+}
+.cfg-axes-table {
+    display: grid;
+    grid-template-columns: 30px 1fr 1fr 1fr 1fr 38px;
+    align-items: center;
+    gap: 5px;
+}
+.cfg-inv-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #24292E;
+    border: 1px solid #2f3542;
+    height: 24px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+.cfg-inv-cell input[type="checkbox"] {
+    accent-color: var(--cnc-accent-2);
+    cursor: pointer;
+    margin: 0;
+}
+.cfg-axes-table .cnc-dro-sub {
+    padding: 4px 6px;
+    font-size: var(--cnc-font-size);
+}
+.cfg-kv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.cfg-kv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #24292E;
+    border: 1px solid #2f3542;
+    padding: 1px 8px;
+    border-radius: 2px;
+    color: #d8dee9;
+}
+.cfg-val-accent {
+    color: var(--cnc-accent);
+}
+.cfg-table-card {
+    flex: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+.cfg-table-head,
+.cfg-param-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 95px 115px 86px;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+}
+.cfg-table-head {
+    background: #24292E;
+    border: 1px solid #3b4252;
+    font-size: var(--cnc-font-size);
+    color: #9aa5b1;
+    /*font-weight: 600;*/
+}
+.cfg-table-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 2px;
+}
+.cfg-param-row {
+    background: #24292E;
+    border: 1px solid #2f3542;
+    border-radius: 2px;
+    transition: border-color 0.15s, background 0.15s;
+}
+.cfg-param-row:hover {
+    background: #2a3038;
+    border-color: #4c566a;
+}
+.cfg-param-row.is-modified {
+    border-color: var(--cnc-accent-2);
+    background: var(--cnc-accent-2-bg);
+}
+.cfg-param-id {
+    font-weight: normal;
+    color: var(--cnc-accent);
+    font-family: monospace;
+    font-size: 13px;
+}
+.cfg-param-desc {
+    color: #e5e9f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.cfg-param-current {
+    text-align: right;
+    color: #9aa5b1;
+    font-family: monospace;
+}
+.cfg-param-input,
+.cfg-inline-input,
+.cfg-inline-select {
+    box-sizing: border-box;
+    background: #1f242d;
+    color: #FFFFFF;
+    border-radius: 2px;
+    font-family: monospace;
+    font-size: var(--cnc-font-size);
+    transition: border-color 0.15s, background 0.15s;
+}
+.cfg-param-input {
+    width: 100%;
+    border: 1px solid #606680;
+    padding: 4px 6px;
+    text-align: right;
+}
+.cfg-inline-input {
+    width: 100%;
+    border: 1px solid #4c566a;
+    padding: 3px 5px;
+    text-align: right;
+}
+.cfg-inline-select {
+    width: auto;
+    min-width: 118px;
+    border: 1px solid #4c566a;
+    padding: 3px 5px;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+}
+.cfg-param-input:focus,
+.cfg-inline-input:focus,
+.cfg-inline-select:focus {
+    outline: none;
+    border-color: var(--cnc-accent);
+}
+.cfg-inline-input:disabled,
+.cfg-inline-select:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.cfg-inline-saved {
+    border-color: #25fa70 !important;
+    background: rgba(37, 250, 112, 0.12) !important;
+}
+.cfg-empty-placeholder {
+    padding: 32px 16px;
+    text-align: center;
+    color: #9aa5b1;
+    background: #24292E;
+    border: 1px dashed #4c566a;
+}
+/* =========================================================
+МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ СТАРТА
+========================================================= */
+.cnc-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(18, 21, 26, 0.78);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.cnc-modal-dialog {
+    width: 100%;
+    max-width: 440px;
+    background: var(--main-background-color, #2E3440);
+    border: 1px solid var(--cnc-accent);
+    border-radius: 3px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: var(--cnc-font-size, 13px);
+}
+
+.cnc-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #24292E;
+    border-bottom: 1px solid #3b4252;
+    color: var(--cnc-title-color);
+    /*font-weight: 600;*/
+}
+
+.cnc-modal-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cnc-modal-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #24292E;
+    border: 1px solid #2f3542;
+    border-radius: 2px;
+    padding: 8px 10px;
+}
+
+.cnc-modal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #d8dee9;
+}
+
+.cnc-modal-row b {
+    color: var(--cnc-accent);
+    /*font-weight: 600;*/
+}
+
+.cnc-modal-warnings {
+    background: var(--cnc-accent-2-bg);
+    border: 1px solid var(--cnc-accent-2);
+    border-radius: 2px;
+    padding: 8px 10px;
+    color: var(--cnc-accent-2);
+}
+
+.cnc-modal-warn-title {
+    /*font-weight: 600;*/
+    margin-bottom: 4px;
+}
+
+.cnc-modal-warn-list {
+    margin: 0;
+    padding-left: 18px;
+    color: #e5e9f0;
+    max-height: 110px;
+    overflow-y: auto;
+    line-height: 1.4;
+}
+
+.cnc-modal-notice {
+    color: #9aa5b1;
+    line-height: 1.35;
+}
+
+.cnc-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #24292E;
+    border-top: 1px solid #3b4252;
+}
+
+.cnc-modal-footer .cnc-btn-green {
+    /*
+    background: var(--cnc-idle-bg);
+    */
+    border-color: var(--cnc-btn-green-border);
+    color: var(--cnc-idle-color);
+}
+
+.cnc-modal-footer .cnc-btn-green:hover:not(:disabled) {
+    /*
+    background: var(--cnc-accent-bg);
+    */
+    border-color: var(--cnc-accent);
+    color: var(--cnc-accent);
+}
+
+/* Активная кнопка режима 3D-принтера */
+.cnc-mode-btn.is-mode-active[data-ref="btn-mode-printer"] {
+    background: rgba(2, 246, 202, 0.20);
+    border-color: #02f6ca;
+    color: #02f6ca;
+}
+
+/* Панель регулировки прозрачности невыполненной траектории (снизу 3D-сцены) */
+.cnc-printer-opacity-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    background: #24292E;
+    border: 1px solid #3b4252;
+    border-top: none;
+    font-size: var(--cnc-font-size);
+    color: #d8dee9;
+    flex-shrink: 0;
+}
+
+.cnc-printer-opacity-bar input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 6px;
+    background: #1f242d;
+    border: 1px solid #606680;
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    margin: 0;
+}
+
+.cnc-printer-opacity-bar input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 2px;
+    height: 6px;
+    background: var(--cnc-accent);
+    box-shadow: -600px 0 0 600px var(--cnc-accent);
+}
+
+.cnc-printer-opacity-bar input[type="range"]::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    border: none;
+}
+
+.cnc-printer-opacity-bar input[type="range"]::-moz-range-progress {
+    background: var(--cnc-accent);
+    height: 6px;
+}
+
+.cnc-printer-opacity-bar b {
+    min-width: 38px;
+    text-align: right;
+    color: var(--cnc-accent);
+    font-family: Prosto, 'Montserrat', monospace;
+    font-weight: normal;
+}
+
+.cnc-viewer-sliders-box {
+    display: flex;
+    flex-direction: column;
+    background: #24292E;
+    border: 1px solid #3b4252;
+    border-top: none;
+    flex-shrink: 0;
+}
+
+.cnc-viewer-sliders-box .cnc-printer-opacity-bar {
+    border: none;
+    background: transparent;
+}
+
+.cnc-viewer-sliders-box .cnc-printer-opacity-bar + .cnc-printer-opacity-bar {
+    border-top: 1px solid #2f3542;
+}
+
+.cnc-viewer-sliders-box .cnc-printer-opacity-bar span {
+    min-width: 96px;
+}
+
+.cnc-viewer-sliders-box .cnc-printer-opacity-bar b {
+    min-width: 78px;
+    text-align: right;
+    color: var(--cnc-accent);
+    font-family: Prosto, 'Montserrat', monospace;
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
+}
